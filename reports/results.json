@@ -1,0 +1,701 @@
+{
+  "config": {
+    "csv": "/home/claude/wavelet-ts-ml/data/brent-daily.csv",
+    "date_col": "Date",
+    "price_col": "Price",
+    "wavelet": "db4",
+    "level": "4",
+    "window": "256",
+    "horizon": "10",
+    "barrier_mult": "1.5",
+    "splits": "8",
+    "min_train": "2000",
+    "cost_bps": "2.0",
+    "out": "/home/claude/wavelet-ts-ml/reports"
+  },
+  "checks": {
+    "mra_additivity_max_abs_error": 7.105427357601002e-15,
+    "idwt_reconstruction_max_abs_error": 5.329070518200751e-15
+  },
+  "results": [
+    {
+      "features": "baseline",
+      "model": "logistic",
+      "oos_auc": 0.5027128207219238,
+      "fold_auc_mean": 0.5201890600276087,
+      "fold_auc_std": 0.027755413241775908,
+      "folds_auc_above_0.5": 6,
+      "n_folds": 8,
+      "accuracy": 0.5085681092070868,
+      "log_loss": 0.6985070803398361,
+      "brier": 0.25249060129725714,
+      "strategy_sharpe": 0.18682427376012212,
+      "buy_hold_sharpe": 0.146197097863712,
+      "strategy_cum_logret": 2.26176495381075,
+      "buy_hold_cum_logret": 1.7700923597667089
+    },
+    {
+      "features": "baseline",
+      "model": "gbm",
+      "oos_auc": 0.5081749898911644,
+      "fold_auc_mean": 0.5031161308878842,
+      "fold_auc_std": 0.061060827671394174,
+      "folds_auc_above_0.5": 6,
+      "n_folds": 8,
+      "accuracy": 0.5049375544583212,
+      "log_loss": 0.7711574619239586,
+      "brier": 0.2805082884034367,
+      "strategy_sharpe": -0.07797497690200546,
+      "buy_hold_sharpe": 0.146197097863712,
+      "strategy_cum_logret": -0.9441436462139605,
+      "buy_hold_cum_logret": 1.7700923597667089
+    },
+    {
+      "features": "baseline + causal wavelet",
+      "model": "logistic",
+      "oos_auc": 0.5202758607800964,
+      "fold_auc_mean": 0.5258956659580094,
+      "fold_auc_std": 0.047054723042424466,
+      "folds_auc_above_0.5": 6,
+      "n_folds": 8,
+      "accuracy": 0.5203311065930875,
+      "log_loss": 0.7025062329473342,
+      "brier": 0.254122758828535,
+      "strategy_sharpe": 0.2316795674765956,
+      "buy_hold_sharpe": 0.146197097863712,
+      "strategy_cum_logret": 2.8048233879007087,
+      "buy_hold_cum_logret": 1.7700923597667089
+    },
+    {
+      "features": "baseline + causal wavelet",
+      "model": "gbm",
+      "oos_auc": 0.5141973924300962,
+      "fold_auc_mean": 0.5127013901342288,
+      "fold_auc_std": 0.045547680460198275,
+      "folds_auc_above_0.5": 6,
+      "n_folds": 8,
+      "accuracy": 0.5101655532965437,
+      "log_loss": 0.7715042655349851,
+      "brier": 0.28044195304737923,
+      "strategy_sharpe": -0.1366055920265199,
+      "buy_hold_sharpe": 0.146197097863712,
+      "strategy_cum_logret": -1.6541689430388473,
+      "buy_hold_cum_logret": 1.7700923597667089
+    },
+    {
+      "features": "baseline + causal wavelet (dev, slope only)",
+      "model": "logistic",
+      "oos_auc": 0.5051670591273442,
+      "fold_auc_mean": 0.5196796574387339,
+      "fold_auc_std": 0.028252719751209496,
+      "folds_auc_above_0.5": 6,
+      "n_folds": 8,
+      "accuracy": 0.5106012198663956,
+      "log_loss": 0.6987688506862627,
+      "brier": 0.25259493121882215,
+      "strategy_sharpe": 0.23166169657271948,
+      "buy_hold_sharpe": 0.146197097863712,
+      "strategy_cum_logret": 2.8043947173947443,
+      "buy_hold_cum_logret": 1.7700923597667089
+    },
+    {
+      "features": "baseline + causal wavelet (dev, slope only)",
+      "model": "gbm",
+      "oos_auc": 0.502322271378913,
+      "fold_auc_mean": 0.4977888696086347,
+      "fold_auc_std": 0.06288694396154022,
+      "folds_auc_above_0.5": 4,
+      "n_folds": 8,
+      "accuracy": 0.4979668893406913,
+      "log_loss": 0.7731552437483362,
+      "brier": 0.28163903637230225,
+      "strategy_sharpe": -0.33245473064669634,
+      "buy_hold_sharpe": 0.146197097863712,
+      "strategy_cum_logret": -4.025099158280255,
+      "buy_hold_cum_logret": 1.7700923597667089
+    },
+    {
+      "features": "baseline + LEAKY wavelet (dev, slope only)",
+      "model": "logistic",
+      "oos_auc": 0.7663647607688832,
+      "fold_auc_mean": 0.7721897639013497,
+      "fold_auc_std": 0.03742323133041851,
+      "folds_auc_above_0.5": 8,
+      "n_folds": 8,
+      "accuracy": 0.7027301771710718,
+      "log_loss": 0.5809515346688977,
+      "brier": 0.19672588577664005,
+      "strategy_sharpe": 6.508550311504366,
+      "buy_hold_sharpe": 0.146197097863712,
+      "strategy_cum_logret": 72.85673693585242,
+      "buy_hold_cum_logret": 1.7700923597667089
+    },
+    {
+      "features": "baseline + LEAKY wavelet (dev, slope only)",
+      "model": "gbm",
+      "oos_auc": 0.7452266332990143,
+      "fold_auc_mean": 0.749183440086787,
+      "fold_auc_std": 0.04424101173758807,
+      "folds_auc_above_0.5": 8,
+      "n_folds": 8,
+      "accuracy": 0.6821086261980831,
+      "log_loss": 0.6100206871970137,
+      "brier": 0.20800912869782076,
+      "strategy_sharpe": 5.179222809399153,
+      "buy_hold_sharpe": 0.146197097863712,
+      "strategy_cum_logret": 59.58538210267862,
+      "buy_hold_cum_logret": 1.7700923597667089
+    }
+  ],
+  "folds": {
+    "baseline | logistic": [
+      {
+        "fold": 1,
+        "test_start": "1997-12-18",
+        "test_end": "2002-06-28",
+        "n_train": 1991,
+        "n_test": 860,
+        "auc": 0.4825735503515959
+      },
+      {
+        "fold": 2,
+        "test_start": "2002-07-01",
+        "test_end": "2006-06-22",
+        "n_train": 2851,
+        "n_test": 860,
+        "auc": 0.5255655944259126
+      },
+      {
+        "fold": 3,
+        "test_start": "2006-06-23",
+        "test_end": "2009-11-23",
+        "n_train": 3710,
+        "n_test": 860,
+        "auc": 0.524565960355434
+      },
+      {
+        "fold": 4,
+        "test_start": "2009-11-24",
+        "test_end": "2013-05-03",
+        "n_train": 4570,
+        "n_test": 860,
+        "auc": 0.47853959472216734
+      },
+      {
+        "fold": 5,
+        "test_start": "2013-05-06",
+        "test_end": "2016-09-21",
+        "n_train": 5432,
+        "n_test": 860,
+        "auc": 0.5348939437779608
+      },
+      {
+        "fold": 6,
+        "test_start": "2016-09-22",
+        "test_end": "2020-02-05",
+        "n_train": 6290,
+        "n_test": 860,
+        "auc": 0.5463168370779333
+      },
+      {
+        "fold": 7,
+        "test_start": "2020-02-06",
+        "test_end": "2023-07-03",
+        "n_train": 7154,
+        "n_test": 860,
+        "auc": 0.5555610749590185
+      },
+      {
+        "fold": 8,
+        "test_start": "2023-07-04",
+        "test_end": "2026-12-01",
+        "n_train": 8010,
+        "n_test": 866,
+        "auc": 0.513495924550847
+      }
+    ],
+    "baseline | gbm": [
+      {
+        "fold": 1,
+        "test_start": "1997-12-18",
+        "test_end": "2002-06-28",
+        "n_train": 1991,
+        "n_test": 860,
+        "auc": 0.517557887357883
+      },
+      {
+        "fold": 2,
+        "test_start": "2002-07-01",
+        "test_end": "2006-06-22",
+        "n_train": 2851,
+        "n_test": 860,
+        "auc": 0.5216152337529544
+      },
+      {
+        "fold": 3,
+        "test_start": "2006-06-23",
+        "test_end": "2009-11-23",
+        "n_train": 3710,
+        "n_test": 860,
+        "auc": 0.5556363636363636
+      },
+      {
+        "fold": 4,
+        "test_start": "2009-11-24",
+        "test_end": "2013-05-03",
+        "n_train": 4570,
+        "n_test": 860,
+        "auc": 0.5009495268831369
+      },
+      {
+        "fold": 5,
+        "test_start": "2013-05-06",
+        "test_end": "2016-09-21",
+        "n_train": 5432,
+        "n_test": 860,
+        "auc": 0.5628408155089141
+      },
+      {
+        "fold": 6,
+        "test_start": "2016-09-22",
+        "test_end": "2020-02-05",
+        "n_train": 6290,
+        "n_test": 860,
+        "auc": 0.49154893555507373
+      },
+      {
+        "fold": 7,
+        "test_start": "2020-02-06",
+        "test_end": "2023-07-03",
+        "n_train": 7154,
+        "n_test": 860,
+        "auc": 0.36512509727948605
+      },
+      {
+        "fold": 8,
+        "test_start": "2023-07-04",
+        "test_end": "2026-12-01",
+        "n_train": 8010,
+        "n_test": 866,
+        "auc": 0.509655187129262
+      }
+    ],
+    "baseline + causal wavelet | logistic": [
+      {
+        "fold": 1,
+        "test_start": "1997-12-18",
+        "test_end": "2002-06-28",
+        "n_train": 1991,
+        "n_test": 860,
+        "auc": 0.5259918070494425
+      },
+      {
+        "fold": 2,
+        "test_start": "2002-07-01",
+        "test_end": "2006-06-22",
+        "n_train": 2851,
+        "n_test": 860,
+        "auc": 0.5292701052125763
+      },
+      {
+        "fold": 3,
+        "test_start": "2006-06-23",
+        "test_end": "2009-11-23",
+        "n_train": 3710,
+        "n_test": 860,
+        "auc": 0.5446671223513329
+      },
+      {
+        "fold": 4,
+        "test_start": "2009-11-24",
+        "test_end": "2013-05-03",
+        "n_train": 4570,
+        "n_test": 860,
+        "auc": 0.5391391688072186
+      },
+      {
+        "fold": 5,
+        "test_start": "2013-05-06",
+        "test_end": "2016-09-21",
+        "n_train": 5432,
+        "n_test": 860,
+        "auc": 0.46282467893787976
+      },
+      {
+        "fold": 6,
+        "test_start": "2016-09-22",
+        "test_end": "2020-02-05",
+        "n_train": 6290,
+        "n_test": 860,
+        "auc": 0.5476845751394148
+      },
+      {
+        "fold": 7,
+        "test_start": "2020-02-06",
+        "test_end": "2023-07-03",
+        "n_train": 7154,
+        "n_test": 860,
+        "auc": 0.6012175804039099
+      },
+      {
+        "fold": 8,
+        "test_start": "2023-07-04",
+        "test_end": "2026-12-01",
+        "n_train": 8010,
+        "n_test": 866,
+        "auc": 0.45637028976230104
+      }
+    ],
+    "baseline + causal wavelet | gbm": [
+      {
+        "fold": 1,
+        "test_start": "1997-12-18",
+        "test_end": "2002-06-28",
+        "n_train": 1991,
+        "n_test": 860,
+        "auc": 0.5260027601918991
+      },
+      {
+        "fold": 2,
+        "test_start": "2002-07-01",
+        "test_end": "2006-06-22",
+        "n_train": 2851,
+        "n_test": 860,
+        "auc": 0.5019137178649055
+      },
+      {
+        "fold": 3,
+        "test_start": "2006-06-23",
+        "test_end": "2009-11-23",
+        "n_train": 3710,
+        "n_test": 860,
+        "auc": 0.5669446343130553
+      },
+      {
+        "fold": 4,
+        "test_start": "2009-11-24",
+        "test_end": "2013-05-03",
+        "n_train": 4570,
+        "n_test": 860,
+        "auc": 0.5272892928494588
+      },
+      {
+        "fold": 5,
+        "test_start": "2013-05-06",
+        "test_end": "2016-09-21",
+        "n_train": 5432,
+        "n_test": 860,
+        "auc": 0.5465400965968528
+      },
+      {
+        "fold": 6,
+        "test_start": "2016-09-22",
+        "test_end": "2020-02-05",
+        "n_train": 6290,
+        "n_test": 860,
+        "auc": 0.5264790752756325
+      },
+      {
+        "fold": 7,
+        "test_start": "2020-02-06",
+        "test_end": "2023-07-03",
+        "n_train": 7154,
+        "n_test": 860,
+        "auc": 0.41673151965735544
+      },
+      {
+        "fold": 8,
+        "test_start": "2023-07-04",
+        "test_end": "2026-12-01",
+        "n_train": 8010,
+        "n_test": 866,
+        "auc": 0.48971002432467037
+      }
+    ],
+    "baseline + causal wavelet (dev, slope only) | logistic": [
+      {
+        "fold": 1,
+        "test_start": "1997-12-18",
+        "test_end": "2002-06-28",
+        "n_train": 1991,
+        "n_test": 860,
+        "auc": 0.4936636070888738
+      },
+      {
+        "fold": 2,
+        "test_start": "2002-07-01",
+        "test_end": "2006-06-22",
+        "n_train": 2851,
+        "n_test": 860,
+        "auc": 0.5340250655134072
+      },
+      {
+        "fold": 3,
+        "test_start": "2006-06-23",
+        "test_end": "2009-11-23",
+        "n_train": 3710,
+        "n_test": 860,
+        "auc": 0.5302200956937799
+      },
+      {
+        "fold": 4,
+        "test_start": "2009-11-24",
+        "test_end": "2013-05-03",
+        "n_train": 4570,
+        "n_test": 860,
+        "auc": 0.4723539484950273
+      },
+      {
+        "fold": 5,
+        "test_start": "2013-05-06",
+        "test_end": "2016-09-21",
+        "n_train": 5432,
+        "n_test": 860,
+        "auc": 0.5124974960493223
+      },
+      {
+        "fold": 6,
+        "test_start": "2016-09-22",
+        "test_end": "2020-02-05",
+        "n_train": 6290,
+        "n_test": 860,
+        "auc": 0.5507369661790625
+      },
+      {
+        "fold": 7,
+        "test_start": "2020-02-06",
+        "test_end": "2023-07-03",
+        "n_train": 7154,
+        "n_test": 860,
+        "auc": 0.5547276450361245
+      },
+      {
+        "fold": 8,
+        "test_start": "2023-07-04",
+        "test_end": "2026-12-01",
+        "n_train": 8010,
+        "n_test": 866,
+        "auc": 0.5092124354542739
+      }
+    ],
+    "baseline + causal wavelet (dev, slope only) | gbm": [
+      {
+        "fold": 1,
+        "test_start": "1997-12-18",
+        "test_end": "2002-06-28",
+        "n_train": 1991,
+        "n_test": 860,
+        "auc": 0.5182287673333479
+      },
+      {
+        "fold": 2,
+        "test_start": "2002-07-01",
+        "test_end": "2006-06-22",
+        "n_train": 2851,
+        "n_test": 860,
+        "auc": 0.5192964223254046
+      },
+      {
+        "fold": 3,
+        "test_start": "2006-06-23",
+        "test_end": "2009-11-23",
+        "n_train": 3710,
+        "n_test": 860,
+        "auc": 0.5542310321257691
+      },
+      {
+        "fold": 4,
+        "test_start": "2009-11-24",
+        "test_end": "2013-05-03",
+        "n_train": 4570,
+        "n_test": 860,
+        "auc": 0.48894597027377107
+      },
+      {
+        "fold": 5,
+        "test_start": "2013-05-06",
+        "test_end": "2016-09-21",
+        "n_train": 5432,
+        "n_test": 860,
+        "auc": 0.5731515279663469
+      },
+      {
+        "fold": 6,
+        "test_start": "2016-09-22",
+        "test_end": "2020-02-05",
+        "n_train": 6290,
+        "n_test": 860,
+        "auc": 0.4761674422742259
+      },
+      {
+        "fold": 7,
+        "test_start": "2020-02-06",
+        "test_end": "2023-07-03",
+        "n_train": 7154,
+        "n_test": 860,
+        "auc": 0.36645251381230715
+      },
+      {
+        "fold": 8,
+        "test_start": "2023-07-04",
+        "test_end": "2026-12-01",
+        "n_train": 8010,
+        "n_test": 866,
+        "auc": 0.4858372807579055
+      }
+    ],
+    "baseline + LEAKY wavelet (dev, slope only) | logistic": [
+      {
+        "fold": 1,
+        "test_start": "1997-12-18",
+        "test_end": "2002-06-28",
+        "n_train": 1991,
+        "n_test": 860,
+        "auc": 0.6949549825845034
+      },
+      {
+        "fold": 2,
+        "test_start": "2002-07-01",
+        "test_end": "2006-06-22",
+        "n_train": 2851,
+        "n_test": 860,
+        "auc": 0.7523788770247694
+      },
+      {
+        "fold": 3,
+        "test_start": "2006-06-23",
+        "test_end": "2009-11-23",
+        "n_train": 3710,
+        "n_test": 860,
+        "auc": 0.7767053998632945
+      },
+      {
+        "fold": 4,
+        "test_start": "2009-11-24",
+        "test_end": "2013-05-03",
+        "n_train": 4570,
+        "n_test": 860,
+        "auc": 0.8123943445520209
+      },
+      {
+        "fold": 5,
+        "test_start": "2013-05-06",
+        "test_end": "2016-09-21",
+        "n_train": 5432,
+        "n_test": 860,
+        "auc": 0.7985543858087204
+      },
+      {
+        "fold": 6,
+        "test_start": "2016-09-22",
+        "test_end": "2020-02-05",
+        "n_train": 6290,
+        "n_test": 860,
+        "auc": 0.7809839930167519
+      },
+      {
+        "fold": 7,
+        "test_start": "2020-02-06",
+        "test_end": "2023-07-03",
+        "n_train": 7154,
+        "n_test": 860,
+        "auc": 0.8018589350862959
+      },
+      {
+        "fold": 8,
+        "test_start": "2023-07-04",
+        "test_end": "2026-12-01",
+        "n_train": 8010,
+        "n_test": 866,
+        "auc": 0.759687193274442
+      }
+    ],
+    "baseline + LEAKY wavelet (dev, slope only) | gbm": [
+      {
+        "fold": 1,
+        "test_start": "1997-12-18",
+        "test_end": "2002-06-28",
+        "n_train": 1991,
+        "n_test": 860,
+        "auc": 0.6632511117439593
+      },
+      {
+        "fold": 2,
+        "test_start": "2002-07-01",
+        "test_end": "2006-06-22",
+        "n_train": 2851,
+        "n_test": 860,
+        "auc": 0.7118639332629308
+      },
+      {
+        "fold": 3,
+        "test_start": "2006-06-23",
+        "test_end": "2009-11-23",
+        "n_train": 3710,
+        "n_test": 860,
+        "auc": 0.7605632262474369
+      },
+      {
+        "fold": 4,
+        "test_start": "2009-11-24",
+        "test_end": "2013-05-03",
+        "n_train": 4570,
+        "n_test": 860,
+        "auc": 0.7803793716656788
+      },
+      {
+        "fold": 5,
+        "test_start": "2013-05-06",
+        "test_end": "2016-09-21",
+        "n_train": 5432,
+        "n_test": 860,
+        "auc": 0.7940472745887956
+      },
+      {
+        "fold": 6,
+        "test_start": "2016-09-22",
+        "test_end": "2020-02-05",
+        "n_train": 6290,
+        "n_test": 860,
+        "auc": 0.7914199456240723
+      },
+      {
+        "fold": 7,
+        "test_start": "2020-02-06",
+        "test_end": "2023-07-03",
+        "n_train": 7154,
+        "n_test": 860,
+        "auc": 0.7473410273817606
+      },
+      {
+        "fold": 8,
+        "test_start": "2023-07-04",
+        "test_end": "2026-12-01",
+        "n_train": 8010,
+        "n_test": 866,
+        "auc": 0.7446016301796612
+      }
+    ]
+  },
+  "permutation_importance_last_fold": {
+    "vol_ratio": 0.02409,
+    "dist_ma200": 0.01457,
+    "wv_eD4": 0.01384,
+    "ret_10d": 0.01101,
+    "wv_noise": 0.00567,
+    "wv_eD3": 0.0033,
+    "wv_dev": 0.00328,
+    "wv_slope": 0.00316,
+    "ret_1d": 0.00177,
+    "ret_5d": 0.00141,
+    "zscore_21d": 0.00061,
+    "dist_ma50": -0.00076,
+    "vol_63d": -0.00332,
+    "wv_eA": -0.00407,
+    "wv_eD2": -0.00434,
+    "vol_21d": -0.00581,
+    "ret_63d": -0.00901,
+    "wv_eD1": -0.01319,
+    "ret_21d": -0.01383
+  }
+}
