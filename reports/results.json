@@ -1,6 +1,6 @@
 {
   "config": {
-    "csv": "/home/claude/wavelet-ts-ml/data/brent-daily.csv",
+    "csv": "data/brent-daily.csv",
     "date_col": "Date",
     "price_col": "Price",
     "wavelet": "db4",
@@ -11,7 +11,7 @@
     "splits": "8",
     "min_train": "2000",
     "cost_bps": "2.0",
-    "out": "/home/claude/wavelet-ts-ml/reports"
+    "out": "reports"
   },
   "checks": {
     "mra_additivity_max_abs_error": 7.105427357601002e-15,
